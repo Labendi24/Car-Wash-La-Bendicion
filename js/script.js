@@ -1,0 +1,439 @@
+// =========================================
+// SERVICIOS INDEPENDIENTES POR TIPO DE VEHÍCULO
+// =========================================
+const SERVICES_BY_VEHICLE = {
+  yaris: [
+    {
+      id: 'yaris-exterior',
+      title: 'Detallado por Fuera',
+      duration: '20 min',
+      price: 25,
+      description: 'Limpieza exterior con jabón con ultra cera.',
+      featured: false,
+      ctaText: 'Agendar Detallado por Fuera',
+      features: [
+        'Lavado con agua a presión',
+        'Jabón con ultra cera en carrocería y llantas',
+        'Secado con paños de microfibra',
+        'Productos aplicados en vidrios y llantas',
+        'Aroma a preferencia'
+      ]
+    },
+    {
+      id: 'yaris-interior',
+      title: 'Full Detallado por Adentro',
+      duration: '20 min',
+      price: 25,
+      description: 'Detallado completo en cada superficie interior.',
+      featured: false,
+      ctaText: 'Agendar Detallado por Adentro',
+      features: [
+        'Aspirado de asientos y alfombras',
+        'Lavado en alfombras de cuero',
+        'Aplicación de productos en vidrios y plásticos',
+        'Aroma de preferencia',
+        'Alfombras tipo piecitos'
+      ]
+    },
+    {
+      id: 'yaris-completo',
+      title: 'Servicio Completo',
+      duration: '30 min',
+      price: 35,
+      description: 'Lavado completo con detalle en interior y exterior.',
+      featured: true,
+      ctaText: 'Agendar Servicio Completo',
+      features: [
+        'Todo lo incluido en Detallado por Dentro y Fuera',
+        'Detallado de partes negras',
+        'Toalla especial para pintura',
+        'Alfombras tipo piecitos',
+        'Aroma a preferencia'
+      ]
+    }
+  ],
+
+  rav4: [
+    {
+      id: 'rav4-exterior',
+      title: 'Detallado por Fuera',
+      duration: '25 min',
+      price: 25,
+      description: 'Limpieza exterior con jabón con ultra cera.',
+      featured: false,
+      ctaText: 'Agendar Detallado por Fuera',
+      features: [
+        'Lavado con agua a presión',
+        'Jabón con ultra cera en carrocería y llantas',
+        'Secado con paños de microfibra',
+        'Productos aplicados en vidrios y llantas',
+        'Aroma a preferencia'
+      ]
+    },
+    {
+      id: 'rav4-interior',
+      title: 'Full Detallado por Adentro',
+      duration: '25 min',
+      price: 25,
+      description: 'Detallado completo en cada superficie interior.',
+      featured: false,
+      ctaText: 'Agendar Detallado por Adentro',
+      features: [
+        'Aspirado de asientos y alfombras',
+        'Lavado en alfombras de cuero',
+        'Aplicación de productos en vidrios y plásticos',
+        'Aroma de preferencia',
+        'Alfombras tipo piecitos'
+      ]
+    },
+    {
+      id: 'rav4-completo',
+      title: 'Servicio Completo',
+      duration: '35 min',
+      price: 40,
+      description: 'Lavado completo con detalle en interior y exterior.',
+      featured: true,
+      ctaText: 'Agendar Servicio Completo',
+      features: [
+        'Todo lo incluido en Detallado por Dentro y Fuera',
+        'Detallado de partes negras',
+        'Toalla especial para pintura',
+        'Alfombras tipo piecitos',
+        'Aroma a preferencia'
+      ]
+    }
+  ],
+
+  hilux: [
+    {
+      id: 'hilux-exterior',
+      title: 'Detallado por Fuera',
+      duration: '25 min',
+      price: 25,
+      description: 'Limpieza exterior con jabón con ultra cera.',
+      featured: false,
+      ctaText: 'Agendar Detallado por Fuera',
+      features: [
+        'Lavado con agua a presión',
+        'Limpieza de cabina y palangana',
+        'Jabón con ultra cera en carrocería y llantas',
+        'Secado con paños de microfibra',
+        'Productos aplicados en vidrios y llantas',
+        'Aroma a preferencia'
+      ]
+    },
+    {
+      id: 'hilux-interior',
+      title: 'Full Detallado por Adentro',
+      duration: '25 min',
+      price: 25,
+      description: 'Detallado completo en cada superficie interior.',
+      featured: false,
+      ctaText: 'Agendar Detallado por Adentro',
+      features: [
+        'Aspirado de asientos y alfombras',
+        'Lavado en alfombras de cuero',
+        'Aplicación de productos en vidrios y plásticos',
+        'Aroma de preferencia',
+        'Alfombras tipo piecitos'
+      ]
+    },
+    {
+      id: 'hilux-completo',
+      title: 'Servicio Completo',
+      duration: '45 min',
+      price: 45,
+      description: 'Lavado completo con detalle en interior y exterior.',
+      featured: true,
+      ctaText: 'Agendar Servicio Completo',
+      features: [
+        'Todo lo incluido en Detallado por Dentro y Fuera',
+        'Detallado de partes negras',
+        'Toalla especial para pintura',
+        'Alfombras tipo piecitos',
+        'Aroma a preferencia'
+      ]
+    }
+  ]
+};
+
+const VEHICLE_LABELS = {
+  yaris: 'Toyota Yaris',
+  rav4: 'Toyota Rav 4',
+  hilux: 'Toyota Hilux'
+};
+
+const BRANCHES_DATA = [
+  {
+    name: 'CAR WASH LA BENDI - Sede Zona Central',
+    address: '6TA AV Y 9NA CALLE S.V.P',
+    hoursText: 'Lunes a Domingo: 09:00 AM - 06:00 PM',
+    openHour: 9,
+    closeHour: 18,
+    amenities: 'Zona de descanso y áreas sombreadas',
+    coords: 'LAT 14.5995° N · LON 90.5142° W',
+    image: 'sucursal-central.jpg',
+    mapsUrl: 'https://maps.google.com/?q=14.5995,-90.5142',
+    wazeUrl: 'https://waze.com/ul?ll=14.5995,-90.5142&navigate=yes'
+  }
+];
+
+// Número de WhatsApp del negocio (cámbialo por tu número real con código de país)
+const WHATSAPP_NUMBER = '50200000000';
+
+let currentVehicle = 'yaris';
+
+// =========================================
+// INICIALIZACIÓN
+// =========================================
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initMobileMenu();
+  initVehicleSelector();
+  renderServices(currentVehicle);
+  initBranches();
+  initBookingModal();
+});
+
+// =========================================
+// CAMBIO DE TEMA (OSCURO / CLARO)
+// =========================================
+function initTheme() {
+  const html = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('carwash_theme') || 'dark';
+
+  html.setAttribute('data-theme', savedTheme);
+
+  toggleBtn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('carwash_theme', next);
+  });
+}
+
+// =========================================
+// MENÚ MÓVIL
+// =========================================
+function initMobileMenu() {
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+}
+
+// =========================================
+// RENDERIZADO DINÁMICO DE SERVICIOS POR VEHÍCULO
+// =========================================
+function initVehicleSelector() {
+  const buttons = document.querySelectorAll('.vehicle-btn');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      currentVehicle = btn.dataset.vehicle;
+      renderServices(currentVehicle);
+    });
+  });
+}
+
+function renderServices(vehicleType) {
+  const grid = document.getElementById('servicesGrid');
+  const services = SERVICES_BY_VEHICLE[vehicleType] || [];
+
+  grid.innerHTML = services
+    .map((service) => {
+      const featuresHtml = service.features.map((item) => `<li>${item}</li>`).join('');
+      const ribbonHtml = service.featured ? `<div class="popular-ribbon">MÁS SOLICITADO</div>` : '';
+      const btnClass = service.featured ? 'btn-primary' : 'btn-outline';
+
+      return `
+        <article class="service-card ${service.featured ? 'featured' : ''}">
+          ${ribbonHtml}
+          <div class="service-top">
+            <span class="service-duration">${service.duration}</span>
+            <h3>${service.title}</h3>
+            <p class="service-desc">${service.description}</p>
+          </div>
+          <div class="service-price">
+            <span class="currency">Q</span>
+            <span class="price-amount">${service.price}</span>
+            <span class="price-note">Quetzales</span>
+          </div>
+          <ul class="service-features">
+            ${featuresHtml}
+          </ul>
+          <button
+            class="btn ${btnClass} btn-full open-booking"
+            data-service-id="${service.id}"
+          >
+            ${service.ctaText}
+          </button>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+// =========================================
+// SUCURSALES INTERACTIVAS Y HORARIO EN VIVO
+// =========================================
+function initBranches() {
+  const tabs = document.querySelectorAll('.branch-tab');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderBranch(Number(tab.dataset.branch));
+    });
+  });
+
+  renderBranch(0);
+}
+
+function renderBranch(index) {
+  const branch = BRANCHES_DATA[index];
+  if (!branch) return;
+
+  const currentHour = new Date().getHours();
+  const isOpen = currentHour >= branch.openHour && currentHour < branch.closeHour;
+
+  const statusBadge = document.getElementById('branchStatus');
+  if (statusBadge) {
+    statusBadge.textContent = isOpen ? '● Abierto Ahora' : '● Cerrado en este momento';
+    statusBadge.className = `status-badge ${isOpen ? 'open' : 'closed'}`;
+  }
+
+  const zoneEl = document.getElementById('branchZone');
+  if (zoneEl && branch.zone) zoneEl.textContent = branch.zone;
+
+  const phoneEl = document.getElementById('branchPhone');
+  if (phoneEl && branch.phone) phoneEl.textContent = branch.phone;
+
+  document.getElementById('branchName').textContent = branch.name;
+  document.getElementById('branchAddress').textContent = branch.address;
+  document.getElementById('branchHours').textContent = branch.hoursText;
+  document.getElementById('branchAmenities').textContent = branch.amenities;
+  document.getElementById('branchCoords').textContent = branch.coords;
+  document.getElementById('mapsLink').href = branch.mapsUrl;
+  document.getElementById('wazeLink').href = branch.wazeUrl;
+
+  const branchImg = document.getElementById('branchImage');
+  branchImg.src = branch.image;
+  branchImg.alt = `Fachada ${branch.name}`;
+}
+
+// =========================================
+// MODAL DE RESERVA POR WHATSAPP
+// =========================================
+function initBookingModal() {
+  const modal = document.getElementById('bookingModal');
+  const closeBtn = document.getElementById('closeModal');
+  const vehicleSelect = document.getElementById('vehicleSelect');
+  const serviceSelect = document.getElementById('serviceSelect');
+  const form = document.getElementById('bookingForm');
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.open-booking');
+    if (!trigger) return;
+
+    vehicleSelect.value = currentVehicle;
+    populateModalServices(currentVehicle, trigger.dataset.serviceId);
+    updateModalTotal();
+
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+  });
+
+  const closeModal = () => {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+  };
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+  });
+
+  vehicleSelect.addEventListener('change', () => {
+    populateModalServices(vehicleSelect.value);
+    updateModalTotal();
+  });
+
+  serviceSelect.addEventListener('change', updateModalTotal);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('clientName').value.trim();
+    const vehicle = vehicleSelect.value;
+    const selectedService = getSelectedServiceObj(vehicle, serviceSelect.value);
+    const branch = document.getElementById('branchSelect').value;
+    const dateRaw = document.getElementById('bookingDate').value;
+
+    const formattedDate = dateRaw
+      ? new Date(dateRaw).toLocaleString('es-ES', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        })
+      : 'Por confirmar';
+
+    const message =
+      `Hola *CAR WASH LA BENDI*, quiero agendar una cita:\n\n` +
+      `• *Cliente:* ${name}\n` +
+      `• *Vehículo:* ${VEHICLE_LABELS[vehicle]}\n` +
+      `• *Servicio:* ${selectedService.title}\n` +
+      `• *Sucursal:* ${branch}\n` +
+      `• *Fecha/Hora:* ${formattedDate}\n` +
+      `• *Total Estimado:* Q${selectedService.price} Quetzales`;
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener');
+    closeModal();
+  });
+}
+
+function populateModalServices(vehicleType, preselectedId = null) {
+  const serviceSelect = document.getElementById('serviceSelect');
+  const services = SERVICES_BY_VEHICLE[vehicleType] || [];
+
+  serviceSelect.innerHTML = services
+    .map((s) => `<option value="${s.id}">${s.title} (Q${s.price})</option>`)
+    .join('');
+
+  if (preselectedId && services.some((s) => s.id === preselectedId)) {
+    serviceSelect.value = preselectedId;
+  } else {
+    const featured = services.find((s) => s.featured) || services[0];
+    if (featured) serviceSelect.value = featured.id;
+  }
+}
+
+function getSelectedServiceObj(vehicleType, serviceId) {
+  const services = SERVICES_BY_VEHICLE[vehicleType] || [];
+  return services.find((s) => s.id === serviceId) || services[0];
+}
+
+function updateModalTotal() {
+  const vehicle = document.getElementById('vehicleSelect').value;
+  const serviceId = document.getElementById('serviceSelect').value;
+  const service = getSelectedServiceObj(vehicle, serviceId);
+
+  if (service) {
+    document.getElementById('modalTotal').textContent = `Q${service.price} Quetzales`;
+  }
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAR WASH LA BENDICION | Detailing &amp; Spa Automotriz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Navegación Glassmorphism -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#inicio" class="brand">
+        <span class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </span>
+        <span class="brand-text">CAR WASH LA BENDI</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sucursales">Sucursales</a>
+        <a href="#redes">Comunidad</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar modo claro/oscuro">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button class="btn btn-primary btn-sm open-booking">
+          Reservar Cita
+        </button>
+
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge-pill">
+          <span class="pulse-dot"></span>
+          CUIDADO AUTOMOTRIZ DE ALTA CALIDAD
+        </div>
+        <h1><span>Detailing Automotriz</span></h1>
+        <p class="hero-subtitle">
+          Lavado automotriz de calidad con mucha atención a los pequeños detalles, utilizando productos de alta gama, precios accesibles y un servicio de primera clase.
+        </p>
+        <div class="hero-cta">
+          <a href="#servicios" class="btn btn-primary">Explorar Servicios</a>
+          <a href="#sucursales" class="btn btn-outline">Ver Ubicaciones</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>+800</strong>
+            <span>Autos Protegidos</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>4.9 ★</strong>
+            <span>Calificación Clientes</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>90%</strong>
+            <span>Clientes Satisfechos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo Oficial -->
+      <div class="hero-visual">
+        <div class="car-scanner-card">
+          <div class="scanner-line"></div>
+          <div class="logo-showcase">
+            <img src="/img/logo.png" alt="Logo Oficial CAR WASH LA BENDI" class="official-logo" />
+          </div>
+          <div class="scanner-hud">
+            <span>ESCUDO CERÁMICO: <strong>ACTIVO</strong></span>
+            <span>BRILLO: <strong>99.4%</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Servicios y Tarifas Dinámicas -->
+  <section id="servicios" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PAQUETES &amp; TARIFAS</span>
+        <h2>Selecciona tu tipo de vehículo</h2>
+        <p>Elige tu vehículo (Vehiculos de Referencia) para ver al instante los paquetes, precios en Quetzales y tiempos estimados.</p>
+
+        <!-- Selector de Vehículo conectado a SERVICES_BY_VEHICLE -->
+        <div class="vehicle-selector" role="group" aria-label="Tipo de vehículo">
+          <button class="vehicle-btn active" data-vehicle="yaris">Toyota / Yaris</button>
+          <button class="vehicle-btn" data-vehicle="rav4">Toyota / Rav 4</button>
+          <button class="vehicle-btn" data-vehicle="hilux">Toyota / Hilux</button>
+        </div>
+      </div>
+
+      <!-- Contenedor Dinámico donde se cargan las tarjetas de cada vehículo -->
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Sección de Sucursales Interactivas -->
+  <section id="sucursales" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">UBICACIONES</span>
+        <h2>Nuestra Estación CAR WASH LA BENDI</h2>
+        <p>Consulta nuestro horario en tiempo real y abre la ruta directa en tu navegador GPS.</p>
+      </div>
+
+      <div class="branch-tabs">
+        <button class="branch-tab active" data-branch="0">Sede Zona Central</button>
+      </div>
+
+      <div class="branch-panel">
+        <div class="branch-info">
+          <div class="branch-status-row">
+            <span id="branchStatus" class="status-badge open">● Abierto Ahora</span>
+          </div>
+          <h3 id="branchName">CAR WASH LA BENDI - Sede Zona Central</h3>
+          <p class="branch-address" id="branchAddress">6TA AV Y 9NA CALLE S.V.P</p>
+
+          <div class="branch-meta">
+            <div>
+              <strong>Horario de Atención:</strong>
+              <span id="branchHours">Lunes a Domingo: 09:00 AM - 06:00 PM</span>
+            </div>
+            <div>
+              <strong>Amenidades:</strong>
+              <span id="branchAmenities">Zona de descanso y áreas sombreadas</span>
+            </div>
+          </div>
+
+          <div class="branch-links">
+            <a id="mapsLink" href="https://maps.google.com/?q=14.5995,-90.5142" target="_blank" rel="noopener" class="btn btn-primary">
+              Abrir en Google Maps
+            </a>
+            <a id="wazeLink" href="https://waze.com/ul?ll=14.5995,-90.5142&navigate=yes" target="_blank" rel="noopener" class="btn btn-outline">
+              Ir con Waze
+            </a>
+          </div>
+        </div>
+
+        <!-- Imagen de Referencia de la Sucursal -->
+        <div class="branch-map-preview">
+          <img
+            id="branchImage"
+            src="sucursal-central.jpg"
+            alt="Fachada Car Wash La Bendi Sede Zona Central"
+            class="branch-photo"
+          />
+          <div class="map-coords" id="branchCoords">LAT 14.5995° N · LON 90.5142° W</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Redes Sociales -->
+  <section id="redes" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CONECTA CON NOSOTROS</span>
+        <h2>Resultados reales cada día</h2>
+        <p>Síguenos para ver transformaciones antes y después, promociones relámpago y consejos de mantenimiento.</p>
+      </div>
+
+      <div class="social-grid">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-card">
+          <div class="social-icon">IG</div>
+          <div>
+            <h3>Instagram</h3>
+            <p>@CarWashLaBendi</p>
+            <span class="social-tag">Reels &amp; Antes/Después →</span>
+          </div>
+        </a>
+
+        <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-card">
+          <div class="social-icon">TT</div>
+          <div>
+            <h3>TikTok</h3>
+            <p>@CarWashLaBendi</p>
+            <span class="social-tag">ASMR &amp; Limpieza Profunda →</span>
+          </div>
+        </a>
+
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-card">
+          <div class="social-icon">FB</div>
+          <div>
+            <h3>Facebook</h3>
+            <p>Car WASH LA BENDI</p>
+            <span class="social-tag">Promociones Mensuales →</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/50200000000" target="_blank" rel="noopener" class="social-card highlight">
+          <div class="social-icon">WA</div>
+          <div>
+            <h3>WhatsApp VIP</h3>
+            <p>Atención Inmediata</p>
+            <span class="social-tag">Cotizar o Reservar →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-text">CAR<span>WASH</span> LA BENDI</span>
+        <p>Estética y protección automotriz de precisión. Tecnología amigable con tu pintura y el medio ambiente.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sucursales">Sucursales</a>
+        <a href="#redes">Redes Sociales</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 CAR WASH LA BENDI. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Reserva por WhatsApp -->
+  <div id="bookingModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModal" class="modal-close" aria-label="Cerrar ventana">&times;</button>
+      <span class="section-tag">RESERVA RÁPIDA</span>
+      <h3 id="modalTitle">Agenda tu turno sin filas</h3>
+      <p class="modal-subtitle">Completa los datos y enviaremos tu solicitud directa a nuestro equipo por WhatsApp.</p>
+
+      <form id="bookingForm" class="booking-form">
+        <div class="form-group">
+          <label for="clientName">Tu Nombre</label>
+          <input type="text" id="clientName" placeholder="Ej. Carlos Méndez" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vehicleSelect">Tipo de Vehículo</label>
+            <select id="vehicleSelect">
+              <option value="yaris">Toyota Yaris</option>
+              <option value="rav4">Toyota Rav 4</option>
+              <option value="hilux">Toyota Hilux</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceSelect">Servicio</label>
+            <select id="serviceSelect"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="branchSelect">Sucursal</label>
+            <select id="branchSelect">
+              <option value="Sede Zona Central">Sede Zona Central</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bookingDate">Fecha y Hora Preferida</label>
+            <input type="datetime-local" id="bookingDate" required />
+          </div>
+        </div>
+
+        <div class="booking-summary">
+          <span>Total Estimado:</span>
+          <strong id="modalTotal">Q25 Quetzales</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Confirmar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
