@@ -154,13 +154,120 @@ const SERVICES_BY_VEHICLE = {
         'Aroma a preferencia'
       ]
     }
+  ],
+
+   motos: [
+    {
+      id: 'motos-detallado',
+      title: 'Full Detallado de Motocicletas',
+      duration: '20 min',
+      price: 20,
+      description: 'Detallado completo de la moto, incluyendo limpieza de llantas y partes metálicas.',
+      featured: true,
+      ctaText: 'Agendar Full Detallado',
+      features: [
+        'Lavado con agua a presión',
+        'Limpieza guardabarros y partes metálicas',
+        'Jabón con ultra cera',
+        'Secado con paños de microfibra',
+        'Productos Premiun aplicados en vidrios,llantas y partes metálicas',
+        'Detallado de partes plásticas y cromadas'
+      ]
+    },
+
+    {
+      id: 'cuatri-detallado',
+      title: 'Full Detallado de Cuatrimotos',
+      duration: '20 min',
+      price: 20,
+      description: 'Detallado completo de la Cuatrimoto, incluyendo limpieza de llantas y partes metálicas.',
+      featured: false,
+      ctaText: 'Agendar Full Detallado de Cuatrimotos',
+      features: [
+        'Lavado con agua a presión',
+        'Limpieza guardabarros y partes metálicas',
+        'Jabón con ultra cera',
+        'Secado con paños de microfibra',
+        'Productos Premiun aplicados en vidrios,llantas y partes metálicas',
+        'Detallado de partes plásticas y cromadas'
+      ]
+    },
+
+    {
+      id: 'atv-detallado',
+      title: 'Full Detallado de ATV',
+      duration: '20 min',
+      price: 25,
+      description: 'Detallado completo de ATV, incluyendo limpieza de llantas y partes metálicas.',
+      featured: false,
+      ctaText: 'Agendar Full Detallado de ATV',
+      features: [
+        'Lavado con agua a presión',
+        'Limpieza guardabarros y partes metálicas',
+        'Jabón con ultra cera',
+        'Secado con paños de microfibra',
+        'Productos Premiun aplicados en vidrios,llantas y partes metálicas',
+        'Detallado de partes plásticas y cromadas'
+      ]
+    },
+  ],
+
+   otros: [
+    {
+      id: 'Cisternas-lavado',
+      title: 'Full lavado de cisternas',
+      duration: '20 min',
+      price: 15,
+      description: 'Lavado completo (Parte exterior e interior) de cisternas.',
+      featured: false,
+      ctaText: 'Agendar Lavadado de Cisternas',
+      features: [
+        'Lavado con agua a presión',
+        'Lavado con articulos de limpieza y desinfección',
+        'Jabón y cloro'
+      ]
+    },
+
+    {
+      id: 'botas-lavado',
+      title: 'Full Lavado de Botas',
+      duration: '10 min',
+      price: 20,
+      description: 'Lavado completo de botas de Motocross, incluyendo secado por dentro y fuera',
+      featured: false,
+      ctaText: 'Agendar Full lavado de Botas',
+      features: [
+        'Lavado con agua a presión',
+        'Desinfección y secado por dentro y fuera',
+        'limpieza de suela y partes de la bota con desengrasante',
+        'aplicacion de productos de limpieza y desinfección',
+        'Aroma anti malos olores'
+      ]
+    },
+
+    {
+      id: 'lavado-etc',
+      title: 'Full lavado en Cualquier cosa que se te ocurra',
+      duration: 'Consultar tiempo estimado',
+      price: 0,
+      description: 'Lavado completo de cualquier cosa que se te ocurra pregunta sin compromiso',
+      featured: true,
+      ctaText: 'Agendar Full Lavado',
+      features: [
+        'Lavado con agua a presión',
+        'Jabon y productos de limpieza',
+        'Aspirado y Secado'
+      ]
+    },
   ]
 };
 
 const VEHICLE_LABELS = {
   yaris: 'Toyota Yaris',
   rav4: 'Toyota Rav 4',
-  hilux: 'Toyota Hilux'
+  hilux: 'Toyota Hilux',
+  motos: 'Motos',
+  otros: 'Otros'
 };
 
 const BRANCHES_DATA = [
