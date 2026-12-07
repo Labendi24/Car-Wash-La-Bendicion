@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAR WASH LA BENDICION | Detailing &amp; Spa Automotriz</title>
+  <title>CAR WASH LA BENDICION | Detailing &amp; Lavado Automotriz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <!-- Navegación Glassmorphism -->
+  <!-- Navegación Estilo Taller Clásico -->
   <header class="navbar">
     <div class="container nav-container">
       <a href="#inicio" class="brand">
         <span class="brand-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M12 2L2 7l10 5 10-5-10-5z" />
             <path d="M2 17l10 5 10-5" />
             <path d="M2 12l10 5 10-5" />
           </svg>
         </span>
-        <span class="brand-text">CAR WASH LA BENDI</span>
+        <span class="brand-text">CAR WASH <span>LA BENDI</span></span>
       </a>
 
       <nav class="nav-links" id="navLinks">
         <a href="#inicio">Inicio</a>
         <a href="#servicios">Servicios</a>
-        <a href="#sucursales">Sucursales</a>
-        <a href="#redes">Comunidad</a>
+        <a href="#sucursales">Ubicación</a>
+        <a href="#redes">Redes</a>
       </nav>
 
       <div class="nav-actions">
@@ -57,28 +57,26 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero Section Rústica -->
   <section id="inicio" class="hero">
-    <div class="hero-glow"></div>
     <div class="container hero-grid">
       <div class="hero-content">
-        <div class="badge-pill">
-          <span class="pulse-dot"></span>
-          CUIDADO AUTOMOTRIZ DE ALTA CALIDAD
+        <div class="badge-stamp">
+          ★ CUIDADO AUTOMOTRIZ DE ALTA CALIDAD
         </div>
-        <h1><span>Detailing Automotriz</span></h1>
+        <h1>Detailing y Lavado <span></span></h1>
         <p class="hero-subtitle">
-          Lavado automotriz de calidad con mucha atención a los pequeños detalles, utilizando productos de alta gama, precios accesibles y un servicio de primera clase.
+          Lavado automotriz de calidad con dedicación a cada pequeño detalle, utilizando productos seleccionados, precios accesibles y atención personalizada de primera.
         </p>
         <div class="hero-cta">
-          <a href="#servicios" class="btn btn-primary">Explorar Servicios</a>
-          <a href="#sucursales" class="btn btn-outline">Ver Ubicaciones</a>
+          <a href="#servicios" class="btn btn-primary">Ver Paquetes y Precios</a>
+          <a href="#sucursales" class="btn btn-outline">Cómo Llegar</a>
         </div>
 
         <div class="hero-stats">
           <div class="stat-item">
             <strong>+800</strong>
-            <span>Autos Protegidos</span>
+            <span>Autos Atendidos</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
@@ -87,37 +85,39 @@
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
-            <strong>90%</strong>
-            <span>Clientes Satisfechos</span>
+            <strong>100%</strong>
+            <span>Trabajo a Mano</span>
           </div>
         </div>
       </div>
 
-      <!-- Logo Oficial -->
+      <!-- Emblema / Logo Oficial en Marco Rústico -->
       <div class="hero-visual">
-        <div class="car-scanner-card">
-          <div class="scanner-line"></div>
-          <div class="logo-showcase">
-            <img src="/img/logo.png" alt="Logo Oficial CAR WASH LA BENDI" class="official-logo" />
-          </div>
-          <div class="scanner-hud">
-            <span>ESCUDO CERÁMICO: <strong>ACTIVO</strong></span>
-            <span>BRILLO: <strong>99.4%</strong></span>
+        <div class="emblem-card">
+          <div class="emblem-inner">
+            <div class="logo-showcase">
+              <img src="/img/logo.png" alt="Logo Oficial CAR WASH LA BENDI" class="official-logo" />
+            </div>
+            <div class="emblem-footer">
+              <span>ATENCIÓN AL DETALLE</span>
+              <span class="dot-sep">•</span>
+              <span>CALIDAD GARANTIZADA</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sección de Servicios y Tarifas Dinámicas -->
+  <!-- Sección de Servicios Independientes por Vehículo -->
   <section id="servicios" class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">PAQUETES &amp; TARIFAS</span>
         <h2>Selecciona tu tipo de vehículo</h2>
-        <p>Elige tu vehículo (Vehiculos de Referencia) para ver al instante los paquetes, precios en Quetzales y tiempos estimados.</p>
+        <p>Elige tu modelo para consultar los paquetes, precios en Quetzales y tiempos estimados de lavado.</p>
 
-        <!-- Selector de Vehículo conectado a SERVICES_BY_VEHICLE -->
+        <!-- Selector de Vehículo -->
         <div class="vehicle-selector" role="group" aria-label="Tipo de vehículo">
           <button class="vehicle-btn active" data-vehicle="yaris">Toyota / Yaris</button>
           <button class="vehicle-btn" data-vehicle="rav4">Toyota / Rav 4</button>
@@ -125,18 +125,18 @@
         </div>
       </div>
 
-      <!-- Contenedor Dinámico donde se cargan las tarjetas de cada vehículo -->
+      <!-- Contenedor Dinámico de Tarjetas -->
       <div class="services-grid" id="servicesGrid"></div>
     </div>
   </section>
 
-  <!-- Sección de Sucursales Interactivas -->
+  <!-- Sección de Ubicación -->
   <section id="sucursales" class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">UBICACIONES</span>
-        <h2>Nuestra Estación CAR WASH LA BENDI</h2>
-        <p>Consulta nuestro horario en tiempo real y abre la ruta directa en tu navegador GPS.</p>
+        <span class="section-tag">NUESTRA SEDE</span>
+        <h2>Visítanos en CAR WASH LA BENDI</h2>
+        <p>Consulta nuestro horario de atención y abre la ruta directa desde tu teléfono.</p>
       </div>
 
       <div class="branch-tabs">
@@ -157,7 +157,7 @@
               <span id="branchHours">Lunes a Domingo: 09:00 AM - 06:00 PM</span>
             </div>
             <div>
-              <strong>Amenidades:</strong>
+              <strong>Comodidades:</strong>
               <span id="branchAmenities">Zona de descanso y áreas sombreadas</span>
             </div>
           </div>
@@ -180,7 +180,7 @@
             alt="Fachada Car Wash La Bendi Sede Zona Central"
             class="branch-photo"
           />
-          <div class="map-coords" id="branchCoords">LAT 14.5995° N · LON 90.5142° W</div>
+          <div class="map-coords" id="branchCoords">6TA AV Y 9NA CALLE · S.V.P</div>
         </div>
       </div>
     </div>
@@ -190,9 +190,9 @@
   <section id="redes" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">CONECTA CON NOSOTROS</span>
-        <h2>Resultados reales cada día</h2>
-        <p>Síguenos para ver transformaciones antes y después, promociones relámpago y consejos de mantenimiento.</p>
+        <span class="section-tag">REDES SOCIALES</span>
+        <h2>Nuestro trabajo día a día</h2>
+        <p>Síguenos para ver resultados antes y después, promociones especiales y consejos para cuidar tu pintura.</p>
       </div>
 
       <div class="social-grid">
@@ -201,7 +201,7 @@
           <div>
             <h3>Instagram</h3>
             <p>@CarWashLaBendi</p>
-            <span class="social-tag">Reels &amp; Antes/Después →</span>
+            <span class="social-tag">Fotos &amp; Antes/Después →</span>
           </div>
         </a>
 
@@ -210,7 +210,7 @@
           <div>
             <h3>TikTok</h3>
             <p>@CarWashLaBendi</p>
-            <span class="social-tag">ASMR &amp; Limpieza Profunda →</span>
+            <span class="social-tag">Videos de Lavado →</span>
           </div>
         </a>
 
@@ -219,14 +219,14 @@
           <div>
             <h3>Facebook</h3>
             <p>Car WASH LA BENDI</p>
-            <span class="social-tag">Promociones Mensuales →</span>
+            <span class="social-tag">Promociones del Mes →</span>
           </div>
         </a>
 
         <a href="https://wa.me/50200000000" target="_blank" rel="noopener" class="social-card highlight">
           <div class="social-icon">WA</div>
           <div>
-            <h3>WhatsApp VIP</h3>
+            <h3>WhatsApp Directo</h3>
             <p>Atención Inmediata</p>
             <span class="social-tag">Cotizar o Reservar →</span>
           </div>
@@ -239,13 +239,13 @@
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-brand">
-        <span class="brand-text">CAR<span>WASH</span> LA BENDI</span>
-        <p>Estética y protección automotriz de precisión. Tecnología amigable con tu pintura y el medio ambiente.</p>
+        <span class="brand-text">CAR WASH <span>LA BENDI</span></span>
+        <p>Detailing y lavado automotriz con dedicación artesanal y productos de primera calidad.</p>
       </div>
       <div class="footer-links">
         <a href="#inicio">Inicio</a>
         <a href="#servicios">Servicios</a>
-        <a href="#sucursales">Sucursales</a>
+        <a href="#sucursales">Ubicación</a>
         <a href="#redes">Redes Sociales</a>
       </div>
       <div class="footer-copy">
@@ -258,9 +258,9 @@
   <div id="bookingModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button id="closeModal" class="modal-close" aria-label="Cerrar ventana">&times;</button>
-      <span class="section-tag">RESERVA RÁPIDA</span>
-      <h3 id="modalTitle">Agenda tu turno sin filas</h3>
-      <p class="modal-subtitle">Completa los datos y enviaremos tu solicitud directa a nuestro equipo por WhatsApp.</p>
+      <span class="section-tag">RESERVA TU TURNO</span>
+      <h3 id="modalTitle">Agenda tu lavado sin esperar</h3>
+      <p class="modal-subtitle">Completa tus datos y enviaremos tu solicitud directa por WhatsApp.</p>
 
       <form id="bookingForm" class="booking-form">
         <div class="form-group">

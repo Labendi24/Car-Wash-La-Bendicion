@@ -171,7 +171,7 @@ const BRANCHES_DATA = [
     openHour: 9,
     closeHour: 18,
     amenities: 'Zona de descanso y áreas sombreadas',
-    coords: 'LAT 14.5995° N · LON 90.5142° W',
+    coords: '6TA AV Y 9NA CALLE · S.V.P',
     image: 'sucursal-central.jpg',
     mapsUrl: 'https://maps.google.com/?q=14.5995,-90.5142',
     wazeUrl: 'https://waze.com/ul?ll=14.5995,-90.5142&navigate=yes'
