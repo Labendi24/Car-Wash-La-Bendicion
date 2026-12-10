@@ -12,45 +12,54 @@
   }
 
   /* ---------------------------------------------------------
-     1. AJUSTE DEL TÍTULO DEL NAVBAR (CAR WASH LA BENDI)
+     1. AJUSTE DEL TÍTULO DEL NAVBAR 
      --------------------------------------------------------- */
   .nav-container {
-    gap: 6px;
+    gap: 8px;
     padding-left: 12px;
     padding-right: 12px;
   }
 
   .brand {
+    display: flex;
+    align-items: center;
     gap: 6px;
+    flex: 1;
     min-width: 0;
-    flex-shrink: 1;
   }
 
-  .brand .car-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .brand-text {
-    font-size: 0.85rem !important;
-    line-height: 1.1;
-    white-space: nowrap;
-    letter-spacing: -0.02em;
-  }
-
-  .nav-actions {
-    gap: 6px;
+  .brand .car-icon {
     flex-shrink: 0;
   }
 
-  .nav-actions .btn-sm {
-    padding: 6px 10px;
-    font-size: 0.72rem;
+  .brand .car-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .brand-text {
+    font-size: 0.92rem !important;
+    line-height: 1.15;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+  }
+
+  /* Oculta "RESERVAR CITA" arriba en móvil porque ya está en la barra inferior */
+  .nav-actions .open-booking {
+    display: none !important;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   .nav-actions .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     padding: 0;
   }
 
