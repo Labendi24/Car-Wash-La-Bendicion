@@ -730,20 +730,28 @@ a {
    ========================================= */
 .social-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 680px; /* Controla que los 3 cuadros sean pequeños */
+  margin: 0 auto;   /* Centra los 3 cuadros dentro del .container */
 }
 
 .social-card {
+  aspect-ratio: 1 / 1; /* Hace que cada tarjeta sea un cuadrado exacto */
   background-color: var(--bg-card);
   border: 2px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 24px 20px;
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
   box-shadow: var(--hard-shadow);
   transition: var(--transition);
+  text-decoration: none;
+  color: inherit;
 }
 
 .social-card:hover {
@@ -752,16 +760,21 @@ a {
 }
 
 .social-icon {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-alt);
   border: 2px solid var(--border-color);
   color: var(--accent-light);
-  font-family: 'Roboto Slab', serif;
-  font-weight: 800;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+}
+
+.social-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .social-card.highlight .social-icon {
@@ -771,20 +784,58 @@ a {
 }
 
 .social-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 4px;
+  font-size: 1.02rem;
+  margin-bottom: 2px;
+  line-height: 1.2;
 }
 
 .social-card p {
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
-.social-tag {
-  font-size: 0.82rem;
+/* Se especifica .social-card .social-tag para no afectar el título de arriba */
+.social-card .social-tag {
+  display: inline-block;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--accent-light);
+}
+
+/* Ajuste para pantallas de celular */
+@media (max-width: 600px) {
+  .social-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .social-card {
+    padding: 10px 6px;
+    gap: 6px;
+  }
+
+  .social-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .social-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .social-card h3 {
+    font-size: 0.82rem;
+  }
+
+  .social-card p {
+    display: none; /* Oculta @CarWashLaBendi solo en pantallas muy chicas para que no se desborde el cuadro */
+  }
+
+  .social-card .social-tag {
+    font-size: 0.68rem;
+  }
 }
 
 /* =========================================
