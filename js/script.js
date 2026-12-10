@@ -247,7 +247,7 @@ const SERVICES_BY_VEHICLE = {
 
     {
       id: 'lavado-etc',
-      title: 'Full lavado en Cualquier cosa que se te ocurra',
+      title: 'Servicio a tus necesidades',
       duration: 'Consultar tiempo estimado',
       price: 0,
       description: 'Lavado completo de cualquier cosa que se te ocurra pregunta sin compromiso',
@@ -445,6 +445,7 @@ function renderBranch(index) {
 // =========================================
 function initBookingModal() {
   const modal = document.getElementById('bookingModal');
+  const modalCard = modal.querySelector('.modal-card');
   const closeBtn = document.getElementById('closeModal');
   const vehicleSelect = document.getElementById('vehicleSelect');
   const serviceSelect = document.getElementById('serviceSelect');
@@ -460,11 +461,18 @@ function initBookingModal() {
 
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
+
+    // Bloquea el scroll de la página de fondo y asegura que el modal inicie arriba
+    document.body.style.overflow = 'hidden';
+    if (modalCard) modalCard.scrollTop = 0;
   });
 
   const closeModal = () => {
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
+
+    // Devuelve el scroll normal a la página de fondo
+    document.body.style.overflow = '';
   };
 
   closeBtn.addEventListener('click', closeModal);
