@@ -262,6 +262,8 @@ const SERVICES_BY_VEHICLE = {
   ]
 };
 
+
+
 const VEHICLE_LABELS = {
   yaris: 'Toyota Yaris',
   rav4: 'Toyota Rav 4',
@@ -298,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initVehicleSelector();
   renderServices(currentVehicle);
+  initGalleryRail();
   initBranches();
   initBookingModal();
 });
@@ -551,4 +554,118 @@ function updateModalTotal() {
   if (service) {
     document.getElementById('modalTotal').textContent = `Q${service.price} Quetzales`;
   }
+}
+
+
+// =========================================
+// RIEL INFINITO DE GALERÍA Y VISOR AMPLIADO
+// =========================================
+const GALLERY_IMAGES = [
+  {
+    src: 'galeria/ktmmilo.jpeg',
+    title: 'Motos',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/ktmkano2.jpeg',
+    title: 'Motos',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/ktmkano1.jpeg',
+    title: 'Motos',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/ktmbrus.jpeg',
+    title: 'Motos',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/huskypegaloco.jpeg',
+    title: 'Motos',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/carromario.jpeg',
+    title: 'Toyota Yaris',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/carrorojo.jpeg',
+    title: 'Toyota Rav 4',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/carrogordo.jpeg',
+    title: 'Toyota Hilux',
+    service: 'Servicio Completo'
+  }
+  
+];
+
+function initGalleryRail() {
+  const rail = document.getElementById('galleryRail');
+  if (!rail || GALLERY_IMAGES.length === 0) return;
+
+  const createCardsHtml = () =>
+    GALLERY_IMAGES.map(
+      (item, index) => `
+        <article class="rail-card" data-gallery-index="${index}">
+          <img src="${item.src}" alt="${item.title} - ${item.service}" loading="lazy" />
+          <div class="rail-badge">
+            <strong>${item.title}</strong>
+            <span>${item.service}</span>
+          </div>
+        </article>
+      `
+    ).join('');
+
+  // Duplicamos el contenido para que el desplazamiento infinito (-50%) no tenga saltos
+  rail.innerHTML = createCardsHtml() + createCardsHtml();
+
+  // Ajusta la velocidad automáticamente según cuántas fotos agregues
+  const durationSeconds = Math.max(20, GALLERY_IMAGES.length * 4.5);
+  rail.style.animationDuration = `${durationSeconds}s`;
+
+  // Lightbox al hacer clic en cualquier foto del riel
+  const lightbox = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxService = document.getElementById('lightboxService');
+  const closeLightboxBtn = document.getElementById('closeLightbox');
+
+  rail.addEventListener('click', (e) => {
+    const card = e.target.closest('.rail-card');
+    if (!card) return;
+
+    const item = GALLERY_IMAGES[Number(card.dataset.galleryIndex)];
+    if (!item) return;
+
+    lightboxImg.src = item.src;
+    lightboxTitle.textContent = item.title;
+    lightboxService.textContent = item.service;
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+  });
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
+
+  closeLightboxBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+  });
 }
