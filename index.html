@@ -19,9 +19,10 @@
   <link rel="stylesheet" href="css/styleMovil.css" />
   <link rel="icon" type="image/png" href="img/icon.png" />
 
-  <!-- GSAP Core & ScrollTrigger -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <!-- GSAP Core, ScrollTrigger y SplitText (Gratuito desde 3.13+) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
 </head>
 <body>
   <!-- Fondo Ambiental SaaS (Grid + Glow) -->
@@ -208,7 +209,9 @@
     <div class="container">
       <div class="section-header gs-reveal">
         <span class="section-tag">PAQUETES &amp; TARIFAS</span>
-        <h2>Selecciona tu tipo de vehículo</h2>
+        <h2 class="hero-title">
+          Selecciona tu tipo <span class="gradient-text">de vehículo</span>
+        </h2>
         <p>Elige un modelo de referencia para visualizar paquetes, tarifas en Quetzales y tiempos estimados de entrega.</p>
 
         <div class="vehicle-selector-wrap">
@@ -232,7 +235,9 @@
     <div class="container">
       <div class="section-header gs-reveal">
         <span class="section-tag">UBICACIÓN EN VIVO</span>
-        <h2>Visítanos en CAR WASH LA BENDI</h2>
+        <h2 class="hero-title">
+          Visítanos en  <span class="gradient-text">CAR WASH LA BENDI</span>
+        </h2>
         <p>Consulta nuestro horario de operación y abre la ruta GPS directamente en tu dispositivo.</p>
       </div>
 
@@ -289,7 +294,9 @@
     <div class="container">
       <div class="section-header gs-reveal">
         <span class="section-tag">PORTAFOLIO EN VIVO</span>
-        <h2>Vehículos recién detallados</h2>
+        <h2 class="hero-title">
+          Vehículos <span class="gradient-text">de Referencia</span>
+        </h2>
         <p>Resultados reales de nuestros trabajos terminados con productos de alta gama y atención al detalle.</p>
       </div>
     </div>

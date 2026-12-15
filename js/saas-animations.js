@@ -2,13 +2,56 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof gsap === "undefined") return;
 
   gsap.registerPlugin(ScrollTrigger);
+  if (typeof SplitText !== "undefined") {
+    gsap.registerPlugin(SplitText);
+  }
 
-  // 1. Entrada cinematográfica del Hero
-  gsap.from(".gs-hero-stagger > *", {
-    y: 28,
+  // 1. Efecto SplitText "Words" EXCLUSIVO para <h1 class="hero-title">
+  const heroTitle = document.querySelector("h1.hero-title");
+  let wordsAnimation;
+
+  const initHeroSplitText = () => {
+    if (!heroTitle || typeof SplitText === "undefined") return;
+
+    const split = SplitText.create(heroTitle, {
+      type: "words",
+      wordsClass: "split-word"
+    });
+
+    const playWordsAnim = () => {
+      if (wordsAnimation) wordsAnimation.revert();
+      wordsAnimation = gsap.from(split.words, {
+        y: -100,
+        opacity: 0,
+        rotation: "random(-80, 80)",
+        duration: 0.7,
+        ease: "back",
+        stagger: 0.15
+      });
+    };
+
+    // Ejecuta al cargar
+    playWordsAnim();
+
+    // Repite al hacer clic solo en este título
+    heroTitle.style.cursor = "pointer";
+    heroTitle.addEventListener("click", playWordsAnim);
+  };
+
+  // Espera a que la fuente cargue para calcular bien el ancho de cada palabra del H1
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(initHeroSplitText);
+  } else {
+    initHeroSplitText();
+  }
+
+  // Resto de elementos del Hero (sin SplitText, solo entrada suave)
+  gsap.from(".gs-hero-stagger > :not(.hero-title)", {
+    y: 26,
     opacity: 0,
     duration: 0.85,
     stagger: 0.1,
+    delay: 0.25,
     ease: "power3.out"
   });
 
@@ -21,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ease: "expo.out"
   });
 
-  // 2. Animaciones al hacer Scroll (ScrollTrigger)
+  // 2. Animaciones simples al hacer Scroll (sin SplitText)
   gsap.utils.toArray(".gs-reveal").forEach((el) => {
     gsap.from(el, {
       y: 32,
@@ -71,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Gráfico Canvas Avanzado: Partículas Hidrofóbicas 3D
+  // 4. Gráfico Canvas: Partículas Hidrofóbicas 3D
   const canvas = document.getElementById("hydroCanvas");
   if (canvas) {
     const ctx = canvas.getContext("2d");
@@ -102,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * p.z * 0.7, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(6, 182, 212, ${0.18 * p.z})`;
+        ctx.fillStyle = `rgba(56, 189, 248, ${0.22 * p.z})`;
         ctx.fill();
       });
       requestAnimationFrame(render);
@@ -113,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", initCanvas);
   }
 
-  // 5. Observador para animar dinámicamente las tarjetas de precios cuando cambias de vehículo
+  // 5. Observador para tarjetas de tarifas dinámicas
   const servicesGrid = document.getElementById("servicesGrid");
   if (servicesGrid) {
     const attachCardEffects = () => {
@@ -149,7 +192,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const observer = new MutationObserver(attachCardEffects);
     observer.observe(servicesGrid, { childList: true });
   }
-
-  
+  /*
+  // 6. Animación orgánica de viento en los banderines
+  const pennants = document.querySelectorAll(".pennant");
+  if (pennants.length) {
+    gsap.fromTo(
+      pennants,
+      { rotation: -5 },
+      {
+        rotation: 6,
+        duration: 1.8,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        stagger: {
+          each: 0.08,
+          from: "start"
+        }
+      }
+    );
+  } */
 });
-
