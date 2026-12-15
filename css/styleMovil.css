@@ -1,19 +1,16 @@
 /* =========================================================
-   ESTILOS EXCLUSIVOS PARA DISPOSITIVOS MÓVILES
+   ESTILOS EXCLUSIVOS PARA DISPOSITIVOS MÓVILES (SAAS GLASS)
    ========================================================= */
 .mobile-bottom-bar {
   display: none;
 }
 
 @media (max-width: 768px) {
-  /* Evita que la barra inferior tape el footer en móviles */
   body {
     padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
 
-  /* ---------------------------------------------------------
-     1. AJUSTE DEL TÍTULO DEL NAVBAR 
-     --------------------------------------------------------- */
+  /* 1. AJUSTE DEL TÍTULO DEL NAVBAR */
   .nav-container {
     gap: 8px;
     padding-left: 12px;
@@ -23,18 +20,20 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex: 1;
     min-width: 0;
   }
 
   .brand .car-icon {
     flex-shrink: 0;
+    width: 32px;
+    height: 32px;
   }
 
   .brand .car-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 
   .brand-text {
@@ -45,7 +44,6 @@
     text-overflow: unset !important;
   }
 
-  /* Oculta "RESERVAR CITA" arriba en móvil porque ya está en la barra inferior */
   .nav-actions .open-booking {
     display: none !important;
   }
@@ -63,9 +61,7 @@
     padding: 0;
   }
 
-  /* ---------------------------------------------------------
-     2. AJUSTE COMPACTO DE LA SECCIÓN REDES SOCIALES
-     --------------------------------------------------------- */
+  /* 2. AJUSTE COMPACTO DE LA SECCIÓN REDES SOCIALES */
   #redes.section {
     padding-top: 40px;
     padding-bottom: 40px;
@@ -125,9 +121,7 @@
     display: block;
   }
 
-  /* ---------------------------------------------------------
-     3. BARRA INFERIOR DE ACCESO RÁPIDO MÓVIL
-     --------------------------------------------------------- */
+  /* 3. BARRA INFERIOR DE ACCESO RÁPIDO MÓVIL (GLASSMORPHISM) */
   .mobile-bottom-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -137,10 +131,12 @@
     left: 0;
     right: 0;
     z-index: 990;
-    background-color: var(--bg-card);
-    border-top: 2px solid var(--border-color);
+    background-color: var(--bg-nav);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border-color);
     padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
   }
 
   .mobile-bar-item {
@@ -177,14 +173,44 @@
   }
 
   .mobile-bar-item.is-primary .mobile-bar-icon-wrap {
-    background-color: var(--accent-blue);
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-secondary));
     color: #ffffff;
     padding: 4px 12px;
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+  }
+
+  /* 4. SCROLL Y AJUSTE DEL MODAL DE RESERVA EN MÓVILES */
+  .modal-backdrop {
+    padding: 12px;
+    align-items: center;
+    overflow-y: auto;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px 16px 24px;
+    box-sizing: border-box;
+  }
+
+  .modal-card .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-card select,
+  .modal-card input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 
-/* Ajuste extra para teléfonos muy angostos (ej. 360px o iPhone SE) */
 @media (max-width: 390px) {
   .brand-text {
     font-size: 0.76rem !important;
@@ -206,40 +232,5 @@
 
   #redes .social-card .social-tag {
     font-size: 0.58rem !important;
-  }
-}
-
-/* =========================================================
-   4. SCROLL Y AJUSTE DEL MODAL DE RESERVA EN MÓVILES
-   ========================================================= */
-@media (max-width: 768px) {
-  .modal-backdrop {
-    padding: 12px;
-    align-items: center;
-    overflow-y: auto;
-  }
-
-  .modal-card {
-    width: 100%;
-    max-width: 100%;
-    max-height: 85dvh; /* Limita el alto al 85% de la pantalla del celular */
-    overflow-y: auto;  /* Activa el scroll interno para bajar y subir */
-    -webkit-overflow-scrolling: touch; /* Scroll suave en iPhone y Android */
-    padding: 20px 16px 24px;
-    box-sizing: border-box;
-  }
-
-  /* Apila Tipo de Vehículo / Servicio y Sucursal / Fecha en 1 columna para que no se salgan del cuadro */
-  .modal-card .form-row {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .modal-card select,
-  .modal-card input {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
   }
 }
