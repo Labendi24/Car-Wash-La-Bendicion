@@ -563,49 +563,115 @@ function updateModalTotal() {
 const GALLERY_IMAGES = [
   {
     src: 'galeria/ktmmilo.jpeg',
-    title: 'Motos',
+    title: 'Moto',
     service: 'Servicio Completo'
   },
 
   {
     src: 'galeria/ktmkano2.jpeg',
-    title: 'Motos',
+    title: 'Moto',
     service: 'Servicio Completo'
   },
 
   {
     src: 'galeria/ktmkano1.jpeg',
-    title: 'Motos',
+    title: 'Moto',
     service: 'Servicio Completo'
   },
 
   {
     src: 'galeria/ktmbrus.jpeg',
-    title: 'Motos',
+    title: 'Moto',
     service: 'Servicio Completo'
   },
 
   {
     src: 'galeria/huskypegaloco.jpeg',
-    title: 'Motos',
+    title: 'Moto',
     service: 'Servicio Completo'
   },
 
   {
     src: 'galeria/carromario.jpeg',
-    title: 'Toyota Yaris',
+    title: 'Nisan',
     service: 'Servicio Completo'
   },
 
   {
     src: 'galeria/carrorojo.jpeg',
-    title: 'Toyota Rav 4',
+    title: 'Mitsubishi',
     service: 'Servicio Completo'
   },
 
   {
     src: 'galeria/carrogordo.jpeg',
-    title: 'Toyota Hilux',
+    title: 'Nisan Np',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/carro22r.jpeg',
+    title: 'Toyota',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/carrohonda.jpeg',
+    title: 'Honda',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/carrohilux.jpeg',
+    title: 'Hilux',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/cuatris.jpeg',
+    title: 'Moto',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/motoalex.jpeg',
+    title: 'Moto',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/motoandre.jpeg',
+    title: 'Moto',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/motoandre2.jpeg',
+    title: 'Moto',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/motocarrera.jpeg',
+    title: 'Moto',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/motodanilo.jpeg',
+    title: 'Moto',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/motodanilo2.jpeg',
+    title: 'Moto',
+    service: 'Servicio Completo'
+  },
+
+  {
+    src: 'galeria/motogordo.jpeg',
+    title: 'Moto',
     service: 'Servicio Completo'
   }
   

@@ -3,29 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <!-- Meta etiquetas para experiencia móvil (iOS y Android) -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Car Wash La Bendi" />
   <meta name="format-detection" content="telephone=no" />
-  <title>CAR WASH LA BENDICION | Detailing &amp; Lavado Automotriz</title>
+  <title>CAR WASH LA BENDICIÓN | Detailing &amp; Lavado Automotriz</title>
+
+  <!-- Tipografía SaaS Moderna -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/styleMovil.css" />
   <link rel="icon" type="image/png" href="img/icon.png" />
 
-  <!-- Estilos exclusivos para el apartado móvil (hereda los colores y variables originales) -->
-  <link rel="stylesheet" href="css/styleMovil.css" />
+  <!-- GSAP Core, ScrollTrigger y SplitText (Gratuito desde 3.13+) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
 </head>
 <body>
-  <!-- Navegación Estilo Taller Clásico -->
+  <!-- Fondo Ambiental SaaS (Grid + Glow) -->
+  <div class="saas-ambient-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <!-- Navbar Flotante Glassmorphism -->
   <header class="navbar">
     <div class="container nav-container">
       <a href="#inicio" class="brand">
         <span class="car-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
           </svg>
         </span>
@@ -35,28 +47,29 @@
       <nav class="nav-links" id="navLinks">
         <a href="#inicio">Inicio</a>
         <a href="#servicios">Servicios</a>
-        <a href="#galeria">Galería</a>
         <a href="#sucursales">Ubicación</a>
+        <a href="#galeria">Galería</a>
         <a href="#redes">Redes</a>
       </nav>
 
       <div class="nav-actions">
         <button id="themeToggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar modo claro/oscuro">
-          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5" />
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
           </svg>
-          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
 
         <button class="btn btn-primary btn-sm open-booking">
-          Reservar Cita
+          <span>Reservar Cita</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
 
         <button id="menuToggle" class="icon-btn mobile-only" aria-label="Abrir menú">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
@@ -66,51 +79,124 @@
     </div>
   </header>
 
-  <!-- Hero Section Rústica -->
+  <!-- Decoración de Banderines Estilo SaaS Glass -->
+  <div class="bunting-garland" aria-hidden="true">
+    <svg viewBox="0 0 1440 86" preserveAspectRatio="none" class="bunting-svg">
+      <defs>
+        <linearGradient id="pennantGradBlue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.72" />
+        </linearGradient>
+        <linearGradient id="pennantGradGlass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.06" />
+        </linearGradient>
+      </defs>
+
+      <!-- Cable tensor con catenaria -->
+      <path
+        d="M0,4 Q360,34 720,10 Q1080,34 1440,4"
+        fill="none"
+        stroke="rgba(56, 189, 248, 0.35)"
+        stroke-width="1.5"
+      />
+
+      <!-- Grupo de banderines triangulares -->
+      <g class="pennants-group">
+        <polygon class="pennant" points="28,7 72,11 47,62" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="92,13 136,16 111,68" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="156,18 200,21 175,72" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="220,22 264,24 239,75" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="284,25 328,26 304,77" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="348,26 392,26 370,77" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="412,26 456,24 435,75" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="476,23 520,21 500,72" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="540,19 584,16 565,67" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="604,15 648,12 630,63" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="668,11 712,10 692,61" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="732,10 776,12 754,63" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="796,13 840,16 816,67" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="860,17 904,20 879,71" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="924,21 968,23 942,74" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="988,24 1032,26 1005,77" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="1052,26 1096,26 1070,77" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="1116,26 1160,24 1135,75" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="1180,23 1224,20 1200,71" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="1244,19 1288,15 1265,66" fill="url(#pennantGradGlass)" />
+        <polygon class="pennant" points="1308,14 1352,10 1330,61" fill="url(#pennantGradBlue)" />
+        <polygon class="pennant" points="1372,9 1416,5 1395,56" fill="url(#pennantGradGlass)" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Hero Section Estilo SaaS con Escenario 3D -->
   <section id="inicio" class="hero">
     <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="badge-stamp">
-          ★ CUIDADO AUTOMOTRIZ DE ALTA CALIDAD
+      <div class="hero-content gs-hero-stagger">
+        <div class="badge-pill">
+          <span class="pulse-dot"></span>
+          <span>DETAILING AUTOMOTRIZ DE PRECISIÓN</span>
         </div>
-        <h1>Detailing y Lavado <span></span></h1>
+
+        <h1 class="hero-title">
+          Detailing y Lavado <span class="gradient-text">de Nivel Superior.</span>
+        </h1>
+
         <p class="hero-subtitle">
-          Lavado automotriz de calidad con dedicación a cada pequeño detalle, utilizando productos seleccionados, precios accesibles y atención personalizada de primera.
+          Lavado automotriz con dedicación a cada milímetro, productos de grado profesional, tarifas bajas y atención personalizada.
         </p>
+
         <div class="hero-cta">
-          <a href="#servicios" class="btn btn-primary">Ver Paquetes y Precios</a>
+          <a href="#servicios" class="btn btn-primary">
+            Explorar Paquetes
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
           <a href="#sucursales" class="btn btn-outline">Cómo Llegar</a>
         </div>
 
         <div class="hero-stats">
           <div class="stat-item">
-            <strong>+800</strong>
+            <strong class="mono-num">+800</strong>
             <span>Autos Atendidos</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
-            <strong>4.9 ★</strong>
-            <span>Calificación Clientes</span>
+            <strong class="mono-num">4.9 ★</strong>
+            <span>Calificación</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
-            <strong>100%</strong>
+            <strong class="mono-num">100%</strong>
             <span>Trabajo a Mano</span>
           </div>
         </div>
       </div>
 
-      <!-- Emblema / Logo Oficial en Marco Rústico -->
-      <div class="hero-visual">
-        <div class="emblem-card">
-          <div class="emblem-inner">
-            <div class="logo-showcase">
+      <!-- Tarjeta 3D Interactiva con Canvas de Partículas Hidrofóbicas -->
+      <div class="hero-visual gs-hero-visual">
+        <div class="tilt-wrapper" id="hero3DCard">
+          <div class="emblem-card-3d">
+            <canvas id="hydroCanvas" class="hydro-canvas"></canvas>
+            <div class="card-glare"></div>
+
+            <div class="emblem-top-bar">
+              <span class="mono-tag">EST. GUATEMALA</span>
+              <span class="status-pill-mini">● PROTECCIÓN CERÁMICA</span>
+            </div>
+
+            <div class="logo-showcase-3d">
               <img src="img/logo.png" alt="Logo Oficial CAR WASH LA BENDI" class="official-logo" />
             </div>
-            <div class="emblem-footer">
-              <span>ATENCIÓN AL DETALLE</span>
-              <span class="dot-sep">•</span>
-              <span>CALIDAD GARANTIZADA</span>
+
+            <div class="emblem-metrics-3d">
+              <div class="metric-chip">
+                <small>ACABADO</small>
+                <span>Espejo / Showroom</span>
+              </div>
+              <div class="metric-chip">
+                <small>GARANTÍA</small>
+                <span>Cero Micro-rayas</span>
+              </div>
             </div>
           </div>
         </div>
@@ -118,57 +204,64 @@
     </div>
   </section>
 
-  <!-- Sección de Servicios Independientes por Vehículo -->
+  <!-- Sección de Servicios con Selector Pill SaaS -->
   <section id="servicios" class="section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header gs-reveal">
         <span class="section-tag">PAQUETES &amp; TARIFAS</span>
-        <h2>Selecciona tu tipo de vehículo</h2>
-        <p>Elige tu modelo (vehiculos de referencia) para consultar los paquetes, precios en Quetzales y tiempos estimados de lavado.</p>
+        <h2 class="hero-title">
+          Selecciona tu tipo <span class="gradient-text">de vehículo</span>
+        </h2>
+        <p>Elige un modelo de referencia para visualizar paquetes, tarifas en Quetzales y tiempos estimados de entrega.</p>
 
-        <!-- Selector de Vehículo -->
-        <div class="vehicle-selector" role="group" aria-label="Tipo de vehículo">
-          <button class="vehicle-btn active" data-vehicle="yaris">Toyota / Yaris</button>
-          <button class="vehicle-btn" data-vehicle="rav4">Toyota / Rav 4</button>
-          <button class="vehicle-btn" data-vehicle="hilux">Toyota / Hilux</button>
-          <button class="vehicle-btn" data-vehicle="motos">Motos</button>
-          <button class="vehicle-btn" data-vehicle="otros">Otros</button>
+        <div class="vehicle-selector-wrap">
+          <div class="vehicle-selector" role="group" aria-label="Tipo de vehículo">
+            <button class="vehicle-btn active" data-vehicle="yaris">Toyota / Yaris</button>
+            <button class="vehicle-btn" data-vehicle="rav4">Toyota / Rav 4</button>
+            <button class="vehicle-btn" data-vehicle="hilux">Toyota / Hilux</button>
+            <button class="vehicle-btn" data-vehicle="motos">Motos</button>
+            <button class="vehicle-btn" data-vehicle="otros">Otros</button>
+          </div>
         </div>
       </div>
 
-      <!-- Contenedor Dinámico de Tarjetas -->
+      <!-- Grid Dinámico de Tarjetas 3D -->
       <div class="services-grid" id="servicesGrid"></div>
     </div>
   </section>
 
-  <!-- Sección de Ubicación -->
-  <section id="sucursales" class="section section-alt">
+  <!-- Sección de Ubicación Bento Style -->
+  <section id="sucursales" class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">NUESTRA SEDE</span>
-        <h2>Visítanos en CAR WASH LA BENDI</h2>
-        <p>Consulta nuestro horario de atención y abre la ruta directa desde tu teléfono.</p>
+      <div class="section-header gs-reveal">
+        <span class="section-tag">UBICACIÓN EN VIVO</span>
+        <h2 class="hero-title">
+          Visítanos en  <span class="gradient-text">CAR WASH LA BENDI</span>
+        </h2>
+        <p>Consulta nuestro horario de operación y abre la ruta GPS directamente en tu dispositivo.</p>
       </div>
 
       <div class="branch-tabs">
         <button class="branch-tab active" data-branch="0">Sede Zona Central</button>
       </div>
 
-      <div class="branch-panel">
+      <div class="branch-panel bento-card gs-reveal">
         <div class="branch-info">
           <div class="branch-status-row">
             <span id="branchStatus" class="status-badge open">● Abierto Ahora</span>
+            <span class="mono-tag">S.V.P · GUATEMALA</span>
           </div>
+
           <h3 id="branchName">CAR WASH LA BENDI - Sede Zona Central</h3>
           <p class="branch-address" id="branchAddress">6TA AV Y 9NA CALLE S.V.P</p>
 
-          <div class="branch-meta">
-            <div>
-              <strong>Horario de Atención:</strong>
+          <div class="branch-meta-grid">
+            <div class="meta-box">
+              <strong>Horario de Atención</strong>
               <span id="branchHours">Lunes a Domingo: 09:00 AM - 06:00 PM</span>
             </div>
-            <div>
-              <strong>Comodidades:</strong>
+            <div class="meta-box">
+              <strong>Comodidades</strong>
               <span id="branchAmenities">Zona de descanso y áreas sombreadas</span>
             </div>
           </div>
@@ -183,7 +276,6 @@
           </div>
         </div>
 
-        <!-- Imagen de Referencia de la Sucursal -->
         <div class="branch-map-preview">
           <img
             id="branchImage"
@@ -197,40 +289,36 @@
     </div>
   </section>
 
-  <!-- Sección Galería en Movimiento (Rail) -->
-  <section id="galeria" class="section section-alt gallery-section">
+  <!-- Galería en Movimiento -->
+  <section id="galeria" class="section gallery-section">
     <div class="container">
-      <div class="gallery-header">
-        <span class="gallery-kicker">— GALERÍA</span>
-        <h2>VEHÍCULOS LAVADOS</h2>
-        <p>
-          Referencias reales de nuestros trabajos terminados. Cada vehículo recibe atención como si fuera nuestro , con productos de alta calidad y ojo al detalle.
-        </p>
+      <div class="section-header gs-reveal">
+        <span class="section-tag">PORTAFOLIO EN VIVO</span>
+        <h2 class="hero-title">
+          Vehículos <span class="gradient-text">de Referencia</span>
+        </h2>
+        <p>Resultados reales de nuestros trabajos terminados con productos de alta gama y atención al detalle.</p>
       </div>
     </div>
 
-    <!-- Riel Infinito Sin Límite de Imágenes -->
     <div class="rail-wrap" id="galleryRailWrap">
       <div class="rail" id="galleryRail"></div>
     </div>
   </section>
 
-  <!-- Sección de Redes Sociales -->
+  <!-- Redes Sociales Bento Grid -->
   <section id="redes" class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">REDES SOCIALES</span>
+      <div class="section-header gs-reveal">
+        <span class="section-tag">COMUNIDAD &amp; CONTENIDO</span>
         <h2>Nuestro trabajo día a día</h2>
-        <p>Síguenos para ver resultados antes y después, promociones especiales y consejos para cuidar tu pintura.</p>
+        <p>Síguenos para ver transformaciones antes y después, promociones y consejos de detailing.</p>
       </div>
 
-      <div class="social-grid">
-        <!-- INSTAGRAM -->
-        <a href="https://www.instagram.com/carwashlabendi1?dmpr=MWUwazh5M3VmM3VjYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-card">
+      <div class="social-grid gs-stagger-cards">
+        <a href="https://www.instagram.com/carwashlabendi1?dmpr=MWUwazh5M3VmM3VjYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-card bento-card">
           <div class="social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           </div>
           <div>
             <h3>Instagram</h3>
@@ -239,12 +327,9 @@
           </div>
         </a>
 
-        <!-- TIKTOK -->
-        <a href="https://www.tiktok.com/@car_wash_labendi?_r=1&_t=ZS-9C5OoewMknF" target="_blank" rel="noopener" class="social-card">
+        <a href="https://www.tiktok.com/@car_wash_labendi?_r=1&_t=ZS-9C5OoewMknF" target="_blank" rel="noopener" class="social-card bento-card">
           <div class="social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
           </div>
           <div>
             <h3>TikTok</h3>
@@ -253,12 +338,9 @@
           </div>
         </a>
 
-        <!-- WHATSAPP -->
-        <a href="https://wa.me/50259330266" target="_blank" rel="noopener" class="social-card highlight">
+        <a href="https://wa.me/50259330266" target="_blank" rel="noopener" class="social-card bento-card highlight">
           <div class="social-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
           </div>
           <div>
             <h3>WhatsApp Directo</h3>
@@ -337,7 +419,7 @@
 
         <div class="booking-summary">
           <span>Total Estimado:</span>
-          <strong id="modalTotal">Q25 Quetzales</strong>
+          <strong id="modalTotal" class="mono-num">Q25 Quetzales</strong>
         </div>
 
         <button type="submit" class="btn btn-primary btn-full">
@@ -347,49 +429,29 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       APARTADO EXCLUSIVO PARA DISPOSITIVOS MÓVILES
-       ========================================================= -->
+  <!-- Barra Inferior Móvil Glassmorphism -->
   <nav class="mobile-bottom-bar" aria-label="Accesos rápidos móviles">
     <a href="#servicios" class="mobile-bar-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
-        <circle cx="7" cy="17" r="2" />
-        <path d="M9 17h6" />
-        <circle cx="17" cy="17" r="2" />
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg>
       <span>Precios</span>
     </a>
-
     <a href="#sucursales" class="mobile-bar-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
       <span>Ubicación</span>
     </a>
-
     <a href="https://wa.me/50259330266" target="_blank" rel="noopener" class="mobile-bar-item">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
       <span>WhatsApp</span>
     </a>
-
     <button type="button" class="mobile-bar-item is-primary open-booking">
       <span class="mobile-bar-icon-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
       </span>
       <span>Reservar</span>
     </button>
   </nav>
 
-  <!-- Visor Ampliado de Galería -->
+  <!-- Visor Lightbox -->
   <div id="lightboxModal" class="modal-backdrop" aria-hidden="true">
     <div class="lightbox-card" role="dialog" aria-modal="true">
       <button id="closeLightbox" class="modal-close" aria-label="Cerrar imagen">&times;</button>
@@ -401,6 +463,8 @@
     </div>
   </div>
 
+  <!-- Lógica Original + Motor GSAP & 3D -->
   <script src="js/script.js"></script>
+  <script src="js/saas-animations.js"></script>
 </body>
 </html>
